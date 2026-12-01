@@ -1,0 +1,12 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# Gson creates the PokeAPI DTOs via reflection. Without this rule R8 would rename/remove
+# their fields in release builds and every response would parse as empty/null.
+-keep class pl.polsl.gui.pokemonbrowser.data.remote.dto.** {
+    <init>(...);
+    <fields>;
+}
